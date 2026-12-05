@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   The site is dark-only. Tokens keep shadcn's semantic names so its
+   primitives inherit the palette; `brand` is the electric-blue accent
+   (shadcn's own `accent` token means "subtle hover surface").            */
+:root {
+  --background: #0b0d10;
+  --foreground: #f5f5f5;
+
+  --surface: #15191f;
+  --surface-2: #1b2027;
+  --surface-3: #222831;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  --primary: #f5f5f5;
+  --primary-foreground: #0b0d10;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-2);
+  --muted-foreground: #9299a5;
+  --subtle-foreground: #6b7280;
+  --accent: var(--surface-2);
+  --accent-foreground: var(--foreground);
+
+  --brand: #6c8cff;
+  --brand-foreground: #0b0d10;
+
+  --destructive: #f87171;
+  --border: #262b33;
+  --border-strong: #353c47;
+  --input: #262b33;
+  --ring: #6c8cff;
+
+  --radius: 0.75rem;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply bg-background font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* One very faint top light so the canvas isn't flat — not a glow. */
+    background-image: radial-gradient(
+      60rem 28rem at 50% -12rem,
+      rgb(255 255 255 / 0.035),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    background: rgb(108 140 255 / 0.3);
+    color: var(--foreground);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ─── Entrance animation ────────────────────────────────────────────────────
+   Pure CSS so content animates in from first paint, before hydration — the
+   page is opened from an NFC tap and must never wait on JS to be visible.
+   Stagger with `[--i:N]`.                                                  */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-enter {
+  animation: enter 0.8s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 40ms);
+}
+
+/* NFC "tap" ring that expands and fades behind the hero card. */
+@keyframes nfc-pulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@utility animate-nfc-pulse {
+  animation: nfc-pulse 4.2s var(--ease-out-expo) infinite both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
+  .animate-nfc-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
