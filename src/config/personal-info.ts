@@ -126,7 +126,7 @@ export const personalInfo: PersonalInfo = {
 
   contact: {
     email: "hello@tarek.bd",
-    phone: false, // private
+    phone: "+880 1794-736791",
     whatsapp: "@shikder.tarek",
   },
   social: [

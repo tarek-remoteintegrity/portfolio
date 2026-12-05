@@ -14,7 +14,7 @@ Everything personal lives in **one file**: [`src/config/personal-info.ts`](src/c
 | Field | Notes |
 | --- | --- |
 | `contact.email` | Professional email |
-| `contact.phone` | International format, e.g. `+880 1XXX-XXXXXX`. Currently `false` (private) |
+| `contact.phone` | International format, e.g. `+880 1XXX-XXXXXX`. Set to `false` to keep it private |
 | `contact.whatsapp` | A username like `@shikder.tarek` (links to `wa.me/shikder.tarek` without exposing your number), or a phone number |
 | `social[]` | `{ platform, url }`. Platforms: `linkedin`, `github`, `facebook`, `instagram`, `x`, `youtube`, `telegram`, `website` |
 
